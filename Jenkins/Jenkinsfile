@@ -64,10 +64,12 @@ pipeline {
                     withCredentials([gitUsernamePassword(
                         credentialsId: 'github-credentials',
                         gitToolName: 'Default'
-                    )]) {
-                        sh "git fetch origin ${jenkins-jobs}"
+                    )]) 
+{
+                        sh "git remote set-url Origin https://github.com/mabialachance/DevOpsProjects.git"
+                        sh "git fetch origin ${master}"
                         sh 'git rebase FETCH_HEAD'
-                        sh "git push origin HEAD:refs/heads/${jenkins-jobs}"
+                        sh "git push origin HEAD:refs/heads/${master}"
                     }
                 }
             }
