@@ -67,9 +67,9 @@ pipeline {
                     )]) 
 {
                         sh "git remote set-url origin https://github.com/mabialachance/DevOpsProjects.git"
-                        sh "git fetch origin ${master}"
+                        sh "git fetch origin ${BRANCH_NAME}"
                         sh 'git rebase FETCH_HEAD'
-                        sh "git push origin HEAD:refs/heads/${master}"
+                        sh "git push origin HEAD:refs/heads/${BRANCH_NAME}"
                     }
                 }
             }
